@@ -39,3 +39,10 @@ endforeach()
 
 find_package(Threads REQUIRED)
 target_link_libraries(sogo PRIVATE Threads::Threads)
+
+# Runtime asset: copy next to the executable.
+add_custom_command(TARGET sogo POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/bodenplatte.bmp
+        $<TARGET_FILE_DIR:sogo>/bodenplatte.bmp
+)
